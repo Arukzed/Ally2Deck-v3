@@ -110,7 +110,7 @@ if (-not $NonInteractive) { Clear-Host }
 Write-Host "Steam Deck: ROG Ally Graphics Driver Installer (No Test Mode)" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "This installs the WHQL-preserved driver built by BuildDriver.ps1." -ForegroundColor Cyan
-Write-Host "Windows Test Mode (testsigning) will be turned OFF." -ForegroundColor Green
+Write-Host "Windows Test Mode (testsigning) is preserved for InspectorKm." -ForegroundColor Green
 Write-Host ""
 
 if (-not (Test-Path -LiteralPath $DisplayRoot)) {
@@ -126,12 +126,12 @@ Install-CertificateToStore -CertificatePath $TestCertPath -StoreName "Root"
 Install-CertificateToStore -CertificatePath $TestCertPath -StoreName "TrustedPublisher"
 Write-Host "Package certificate installed to Root and TrustedPublisher." -ForegroundColor Green
 
-Write-Host "Ensuring Windows test-signing mode is OFF..." -ForegroundColor Cyan
-& bcdedit.exe /set testsigning off
+Write-Host "Preserving Windows test-signing mode for InspectorKm..." -ForegroundColor Cyan
+& bcdedit.exe /set testsigning on
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Note: bcdedit returned exit code $LASTEXITCODE (Secure Boot may already enforce standard mode)." -ForegroundColor Yellow
+    Write-Host "Note: bcdedit returned exit code $LASTEXITCODE." -ForegroundColor Yellow
 } else {
-    Write-Host "Windows test-signing mode is OFF." -ForegroundColor Green
+    Write-Host "Windows test-signing mode remains ON." -ForegroundColor Green
 }
 
 Write-Host "Searching for patched display INF..." -ForegroundColor Cyan
@@ -188,8 +188,8 @@ if ($forceResult.Success) {
 }
 
 Write-Host ""
-Write-Host "Installation step completed (Test Mode is OFF)." -ForegroundColor Green
-Write-Host "Reboot Windows now for the test-signing removal to take effect." -ForegroundColor Yellow
+Write-Host "Installation step completed (test-signing preserved for InspectorKm)." -ForegroundColor Green
+Write-Host "Reboot Windows now to activate the graphics driver." -ForegroundColor Yellow
 Write-Host ""
 Write-Host "After reboot, verify with:" -ForegroundColor Cyan
 Write-Host "  pnputil /enum-devices /class Display /drivers" -ForegroundColor Gray

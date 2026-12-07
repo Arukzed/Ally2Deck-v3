@@ -413,7 +413,7 @@ $allInfFiles = @(Get-ChildItem -LiteralPath $DisplayInfFolder -Filter "*.inf" -E
 $displayInfCandidates = @($allInfFiles | Where-Object {
     $content = Get-Content $_.FullName -Raw -ErrorAction SilentlyContinue
     $content -match "(?im)^\s*Class\s*=\s*Display\s*$" -and
-    $content -match "ati2mtag_VanGogh|VEN_1002&DEV_163F|amdkmdag\.sys"
+    $content -match "ati2mtag_Phoenix|VEN_1002&DEV_15BF|amdkmdag\.sys"
 })
 
 if ($displayInfCandidates.Count -eq 0) { Fail "No compatible display INF found under $DisplayInfFolder." }
@@ -431,8 +431,8 @@ if (-not (Test-Path -LiteralPath $GcfFilePath)) {
 
 Update-AmdGcfFile -GcfPath $GcfFilePath -ReleaseVersion $ReleaseVersion
 
-$steamDeckLcdHwid = '"%AMD163F.2%" = ati2mtag_VanGogh, PCI\VEN_1002&DEV_163F&SUBSYS_01231002&REV_AE'
-$steamDeckOledHwid = '"%AMD163F.2%" = ati2mtag_VanGogh, PCI\VEN_1002&DEV_163F&SUBSYS_01231002&REV_E1'
+$steamDeckLcdHwid = '"%AMD163F.2%" = ati2mtag_Phoenix, PCI\VEN_1002&DEV_163F&SUBSYS_01231002&REV_AE'
+$steamDeckOledHwid = '"%AMD163F.2%" = ati2mtag_Phoenix, PCI\VEN_1002&DEV_163F&SUBSYS_01231002&REV_E1'
 $steamDeckString = 'AMD163F.2 = "AMD Radeon(TM) Graphics"'
 
 foreach ($hwidLine in @($steamDeckOledHwid, $steamDeckLcdHwid)) {
@@ -440,7 +440,7 @@ foreach ($hwidLine in @($steamDeckOledHwid, $steamDeckLcdHwid)) {
     if ($infLines -notcontains $hwidLine) {
         $anchorIndex = -1
         for ($i = 0; $i -lt $infLines.Count; $i++) {
-            if ($infLines[$i] -match [regex]::Escape("ati2mtag_VanGogh") -and $infLines[$i] -match "VEN_1002&DEV_163F") {
+            if ($infLines[$i] -match [regex]::Escape("ati2mtag_Phoenix") -and $infLines[$i] -match "VEN_1002&DEV_15BF") {
                 $anchorIndex = $i
                 break
             }
@@ -478,7 +478,7 @@ if (Test-Path -LiteralPath $extInfPath) {
         if ($extLines -notcontains $hwidLine) {
             $anchorIdx = -1
             for ($i = 0; $i -lt $extLines.Count; $i++) {
-                if ($extLines[$i] -match [regex]::Escape("ati2mtag_VanGogh") -and $extLines[$i] -match "VEN_1002&DEV_163F") {
+                if ($extLines[$i] -match [regex]::Escape("ati2mtag_Phoenix") -and $extLines[$i] -match "VEN_1002&DEV_15BF") {
                     $anchorIdx = $i
                     break
                 }
